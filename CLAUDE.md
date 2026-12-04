@@ -1,6 +1,6 @@
 # jg.invests video pipeline: instructions for Claude
 
-Each run makes one vertical short (1080×1920, 30 fps) for the jg.invests channel (Instagram Reels + YouTube Shorts) in the house style below.
+Each run makes one vertical short (1080×1920, 30 fps) for the jg.invests channel (Instagram Reels + YouTube Shorts) in the house style in `minimal3d/STYLE.md`.
 To keep runs cheap: write a JSON spec, don't write animation code. Don't open `engine/` unless a render fails or a new scene type is needed.
 
 ## Run steps
@@ -17,11 +17,10 @@ To keep runs cheap: write a JSON spec, don't write animation code. Don't open `e
 7. Tick the item in `queue.md` with the date, then commit the spec and the queue (never `out/`) and push.
 8. Send the mp4 to the user with SendUserFile. Also send the `post` block (YouTube title, IG caption, hashtags) as text they can paste.
 
-## House style (change only when the user asks)
-- Near-black background with a soft top glow and grain. Font: Inter Tight only.
-- Color only carries meaning. Gains use `theme.gain` and losses use `theme.loss`. Default is white/grey; `{"gain":"#3ddc84","loss":"#ff5a5f"}` gives green/red.
-- Star watermark top-left. The end card shows the star, jg.invests and "not financial advice · for education only". Never drop the disclaimer.
-- Captions: lowercase, upper third, at most 2 lines, at most ~4 words/sec. They double as the voiceover script.
+## House style: Minimal 3D (Josh, 12/4/2026)
+The look is defined in `minimal3d/STYLE.md`; read it before building any video and follow it over anything else in this file. Build videos in Remotion from `minimal3d/` (scene library `src/Gallery.tsx`, worked example `src/Minimal.tsx`) plus finished Blender props from `props/`. The older spec engine in `engine/` (dark 2D charts, star watermark) is retired for new videos; use it only if Josh asks for the old look.
+- Footer on every video: "Educational only, not financial advice."
+- Captions: one line, sentence case, upper third. They double as the voiceover script.
 - Length: 45–75 s by default (shorter only for quick tips/news; 90 s+ only for worked trades).
 
 ## Writing the script

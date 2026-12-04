@@ -1,0 +1,59 @@
+# jg.invests house style: Minimal 3D (from Dec 4, 2026)
+
+Josh approved this look on Dec 3–4, 2026. It replaces the cartoon look (ink-star narrator, Chad & Average Joe, Greeks crew, Bull & Bear, Tipster Tony) for every new jg.invests video. Reference renders: the "Minimal 3D look (Dec 4)" page of the jg.invests Visual Storyboard canvas (https://claude.ai/artifact/CSe518CRjao2L8vpNynsdF) and the approved 15 s test, `src/Minimal.tsx`.
+
+## The look
+- Product-render minimalism: glossy 3D objects on a near-black studio floor (`#111111` → black, soft fog), soft studio lighting (RoomEnvironment env map, ACES tone mapping, soft shadows), clearcoat materials.
+- Dark scenes and light scenes (`#f2f2ee` paper) alternate. The switch is an **ink-bleed transition** with the ink star at its center (`InkWipe` in `src/Gallery.tsx`). Never a white flash: that is the reference channels' move, not ours.
+- Slow, constant camera moves (orbit, push-in, dolly). No hard cuts; at least one match cut per video.
+- No mascot faces, no stick figures, no cartoon characters. No real people, no copyrighted characters.
+- Color only for meaning: green `#22a95b` = gains, red `#e5484d` = losses. Everything else is ink/grey.
+
+## Type and captions
+- Inter Tight only.
+- Captions: ONE line, sentence case, Inter Tight 500, ~50 px, upper third (top ≈ 236 px), no word pills or boxes. White on dark scenes, `#111` on light scenes. Word-synced to the voiceover, at most ~4 words/sec. Keep the caption band clear of scene art.
+- Numbers use the label-over-number pattern (`LN`): small grey uppercase label, big light-weight number.
+- Footer on every frame: "Educational only, not financial advice." Options examples also carry "MADE-UP EXAMPLE" (or HYPOTHETICAL) on the card or chart itself.
+- Series tag top-left, e.g. "LESSON 4 / 30", "NEWS", "BUY / HOLD / SELL", "TRADE RECAP".
+
+## jg.invests signatures (what makes it ours, not a copy)
+1. Ink star as a small maker's mark: printed on every 3D card, used as the moving price marker on charts, glowing on the end card. Never a narrator or mascot.
+2. Ink-bleed transitions instead of a white flash.
+3. Distressed ink stamps for verdicts (MAX LOSS, BREAK-EVEN, ASSIGNED, EXPIRED WORTHLESS, BUY/HOLD/SELL).
+4. Brush-ink annotation arrows (thick, matching the logo), not thin pen lines.
+5. Green for gains as well as red for losses.
+6. The 30-lesson system on screen: chapter card with the 30-notch progress strip, "Preview: Lesson N" teasers.
+7. Options-native props (contract card, 100-share cube grid, theta day tiles, break-even flip counter) and the Blender prop library (`../props/catalog.md`).
+8. Josh's own voice and the "what confused me" beat.
+
+## Scene library (`src/Gallery.tsx`, composition "Gallery", prop `scene`)
+Each scene is hard-coded with a made-up example; copy it into the episode and swap the text and numbers.
+| Scene | Use for |
+|---|---|
+| `Chapter` | Opening chapter card: "Lesson N / 30" + 30-notch progress strip (series tag for other formats) |
+| `CardScene` | The contract card hero (stock, strike, expiry; CALL/PUT); also trade cards and Buy/Hold/Sell ticker cards |
+| `Cubes` | 1 contract = 100 shares; any "N of 100" idea |
+| `StackScene` | Money paid / premium / cost stacking up, with an ink stamp |
+| `Tiles` | Days passing, time decay, countdowns |
+| `Flip` | Number reveal (break-even, price, %): split-flap counter |
+| `Bars` | Comparisons (premium by expiry, rates, returns) |
+| `LightChart` | Light-scene payoff or price chart with green/red zones, brush arrow, star marker |
+| `InkWipe` | Dark ↔ light transition |
+| `EndCard` | Glowing ink star + jg.invests + "Learning options in public · Next: <next>" (loops back to the hook) |
+Full worked example with timing, camera rig and captions: `src/Minimal.tsx` (composition "Minimal").
+
+Per-format mapping:
+- Options lesson: Chapter → CardScene/Cubes/StackScene (mechanism) → InkWipe → LightChart (payoff) → Flip/stamp (the number) → EndCard.
+- News Short: series tag NEWS; the key number via Flip or LN over a slow 3D prop (calendar, gauge, house, shopping bag from the prop library); Bars for comparisons; source line on screen.
+- Buy / Hold / Sell: one CardScene per ticker (official logo printed on the card face only as an identifier, ticker, BUY/HOLD/SELL ink stamp in green/red/grey, price "as of <date> close"), then a Bars or LN scorecard for last week's calls.
+- Trade recap: CardScene trade card (ticker, CALL/PUT, strike + expiry, entry → exit), result % via Flip in green or red, LightChart only from the numbers Josh gave.
+
+## Hero props (Blender)
+Use a finished prop from `../props/` (see `catalog.md`) as the one "wow" shot when the topic fits: place the transparent still or loop in Remotion and add the camera push, parallax and captions on top. Never render a new Blender prop inside a production run; the weekly prop task builds them. Each prop is the hero shot at most about once a week.
+
+## Rendering
+- `cd minimal3d && npm install` (Remotion 4.0.545, @remotion/three, three 0.170, @react-three/fiber 8).
+- Browser: `/usr/bin/google-chrome` if it exists, else Playwright's Chromium (`node -e "console.log(require('playwright').chromium.executablePath())"`). Always `chromiumOptions: {gl: 'swangle'}`, `concurrency: 2`, `timeoutInMilliseconds: 120000`. See `full.mjs` (video) and `gallery.mjs` (stills).
+- Gate fonts and the star PNG with `delayRender` before mounting `ThreeCanvas`; build CanvasTextures synchronously in `useMemo`.
+- Expect ~25 s of render per second of video. Length = the voiceover audio.
+- Check one frame from every scene with Read before sending (text clipped, art in the caption band, past x≈960 under the IG buttons).
