@@ -1,0 +1,352 @@
+[
+{
+"t": "I just made $112 in just a few",
+"s": 0.0,
+"e": 2.64
+},
+{
+"t": "seconds by agreeing to sell my",
+"s": 2.64,
+"e": 4.62
+},
+{
+"t": "Nebius shares at $170.",
+"s": 4.62,
+"e": 6.58
+},
+{
+"t": "Here's exactly what that means",
+"s": 7.42,
+"e": 8.86
+},
+{
+"t": "and where the risk comes in.",
+"s": 8.86,
+"e": 10.36
+},
+{
+"t": "So I own 100 shares of Nebius.",
+"s": 10.76,
+"e": 12.9
+},
+{
+"t": "It was trading around $109 when",
+"s": 13.3,
+"e": 15.18
+},
+{
+"t": "I sold one call against them.",
+"s": 15.18,
+"e": 16.72
+},
+{
+"t": "The 170 strike expiring December",
+"s": 17.06,
+"e": 19.2
+},
+{
+"t": "31st for $112.",
+"s": 19.2,
+"e": 21.16
+},
+{
+"t": "One contract covers 100 shares.",
+"s": 21.52,
+"e": 23.42
+},
+{
+"t": "So $112 was credited to me up front.",
+"s": 23.86,
+"e": 27.06
+},
+{
+"t": "$111.34 after fees.",
+"s": 27.9,
+"e": 30.08
+},
+{
+"t": "Because I own the shares,",
+"s": 30.38,
+"e": 31.52
+},
+{
+"t": "this is called a covered call.",
+"s": 32.04,
+"e": 33.62
+},
+{
+"t": "That credit is mine to keep.",
+"s": 34.0,
+"e": 35.34
+},
+{
+"t": "If Nebius is still below $170 on",
+"s": 35.6,
+"e": 37.8
+},
+{
+"t": "December 31st, the call expires",
+"s": 37.8,
+"e": 40.08
+},
+{
+"t": "worthless.",
+"s": 40.08,
+"e": 40.58
+},
+{
+"t": "And I keep the full $112 and my shares.",
+"s": 41.0,
+"e": 43.94
+},
+{
+"t": "So how I pick the strike,",
+"s": 44.5,
+"e": 45.6
+},
+{
+"t": "my main gauge is looking at the delta.",
+"s": 46.02,
+"e": 48.18
+},
+{
+"t": "And I personally look for one",
+"s": 48.64,
+"e": 50.32
+},
+{
+"t": "under 0.15, far out of the money.",
+"s": 50.32,
+"e": 53.04
+},
+{
+"t": "Delta represents the value",
+"s": 53.04,
+"e": 54.94
+},
+{
+"t": "gained per $1 of underlying",
+"s": 54.94,
+"e": 57.4
+},
+{
+"t": "stock movement.",
+"s": 57.4,
+"e": 58.36
+},
+{
+"t": "And roughly reflects the",
+"s": 58.7,
+"e": 59.84
+},
+{
+"t": "market's odds of an option",
+"s": 59.84,
+"e": 61.3
+},
+{
+"t": "finishing in the money.",
+"s": 61.3,
+"e": 62.5
+},
+{
+"t": "So under 15% by that rough measure.",
+"s": 62.84,
+"e": 65.2
+},
+{
+"t": "It's low, but not zero.",
+"s": 65.8,
+"e": 67.32
+},
+{
+"t": "Now the catch.",
+"s": 67.9,
+"e": 68.6
+},
+{
+"t": "If Nebius is above $170 at",
+"s": 69.22,
+"e": 71.3
+},
+{
+"t": "expiration, my shares could be",
+"s": 71.3,
+"e": 73.16
+},
+{
+"t": "called away at $170.",
+"s": 73.16,
+"e": 74.34
+},
+{
+"t": "And anything above that I give up.",
+"s": 74.76,
+"e": 76.62
+},
+{
+"t": "If it ran to $200, that's $3,000",
+"s": 76.88,
+"e": 79.38
+},
+{
+"t": "of upside I'd miss.",
+"s": 79.38,
+"e": 81.0
+},
+{
+"t": "I'm comfortable selling at $170,",
+"s": 81.0,
+"e": 83.22
+},
+{
+"t": "so I'm OK with that.",
+"s": 83.6,
+"e": 84.48
+},
+{
+"t": "The call also doesn't protect me",
+"s": 84.78,
+"e": 86.34
+},
+{
+"t": "if the stock falls.",
+"s": 86.34,
+"e": 87.54
+},
+{
+"t": "$112 is a small cushion and the",
+"s": 88.5,
+"e": 91.0
+},
+{
+"t": "real risk is still the shares.",
+"s": 91.0,
+"e": 92.54
+},
+{
+"t": "My broker's screen says max loss",
+"s": 93.12,
+"e": 94.9
+},
+{
+"t": "is infinite.",
+"s": 94.9,
+"e": 95.56
+},
+{
+"t": "But that would only be true if I",
+"s": 95.92,
+"e": 97.76
+},
+{
+"t": "didn't own the shares.",
+"s": 97.76,
+"e": 98.68
+},
+{
+"t": "So my plan from here,",
+"s": 99.16,
+"e": 100.14
+},
+{
+"t": "a common approach is to buy the",
+"s": 100.52,
+"e": 102.08
+},
+{
+"t": "call back once you've kept about",
+"s": 102.08,
+"e": 103.8
+},
+{
+"t": "half the premium.",
+"s": 103.8,
+"e": 104.64
+},
+{
+"t": "For me, that's about 56 cents.",
+"s": 105.16,
+"e": 107.14
+},
+{
+"t": "Since this call is out of the",
+"s": 107.14,
+"e": 108.94
+},
+{
+"t": "money, its whole price is time",
+"s": 108.94,
+"e": 111.18
+},
+{
+"t": "value, which shrinks as time",
+"s": 111.18,
+"e": 112.88
+},
+{
+"t": "passes and as volatility drops.",
+"s": 112.88,
+"e": 115.14
+},
+{
+"t": "That's theta and vega.",
+"s": 115.7,
+"e": 116.72
+},
+{
+"t": "Closing at half locks in most of",
+"s": 117.26,
+"e": 118.94
+},
+{
+"t": "the gain early, instead of",
+"s": 118.94,
+"e": 120.44
+},
+{
+"t": "holding the risk for the last $56.",
+"s": 120.44,
+"e": 122.28
+},
+{
+"t": "It's a guideline, but not a rule.",
+"s": 122.98,
+"e": 124.74
+},
+{
+"t": "The trade is still open,",
+"s": 125.1,
+"e": 125.98
+},
+{
+"t": "so I'll post how it ends,",
+"s": 126.34,
+"e": 127.48
+},
+{
+"t": "win or loss.",
+"s": 127.98,
+"e": 128.54
+},
+{
+"t": "So what trades did you take this week?",
+"s": 129.02,
+"e": 130.54
+},
+{
+"t": "Tell me below.",
+"s": 130.82,
+"e": 131.34
+},
+{
+"t": "This is educational only and not",
+"s": 131.76,
+"e": 133.74
+},
+{
+"t": "financial advice.",
+"s": 133.74,
+"e": 134.58
+}
+]

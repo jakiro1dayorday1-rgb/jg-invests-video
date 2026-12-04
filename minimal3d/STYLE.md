@@ -14,7 +14,7 @@ Josh approved this look on Dec 3–4, 2026. It replaces the cartoon look (ink-st
 - Captions: ONE line, sentence case, Inter Tight 500, ~50 px, upper third (top ≈ 236 px), no word pills or boxes. White on dark scenes, `#111` on light scenes. Word-synced to the voiceover, at most ~4 words/sec. Keep the caption band clear of scene art.
 - Numbers use the label-over-number pattern (`LN`): small grey uppercase label, big light-weight number.
 - Footer on every frame: "Educational only, not financial advice." Options examples also carry "MADE-UP EXAMPLE" (or HYPOTHETICAL) on the card or chart itself.
-- Series tag top-left, e.g. "LESSON 4 / 30", "NEWS", "BUY / HOLD / SELL", "TRADE RECAP".
+- Series tag at the top, e.g. "LESSON 4 / 30", "NEWS", "BUY / HOLD / SELL". Trade recaps (Josh, 12/4/2026): "Trade recap · <kind of trade>" (Covered call, Short put, Cash-secured put, Iron condor, Long call, Shares…) with "My own trade, not a recommendation" under it, for the whole video. Worked example: `src/episodes/e13/` (#13, NBIS covered call).
 
 ## jg.invests signatures (what makes it ours, not a copy)
 1. Ink star as a small maker's mark: printed on every 3D card, used as the moving price marker on charts, glowing on the end card. Never a narrator or mascot.

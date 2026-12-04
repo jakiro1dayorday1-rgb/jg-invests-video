@@ -3,3 +3,6 @@ out/
 minimal3d/node_modules
 minimal3d/gal/
 .up/
+out/
+*.wav
+minimal3d/out/
