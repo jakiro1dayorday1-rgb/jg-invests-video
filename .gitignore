@@ -1,2 +1,4 @@
 node_modules/
 out/
+minimal3d/node_modules
+minimal3d/gal/

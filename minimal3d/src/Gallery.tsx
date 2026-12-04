@@ -136,16 +136,17 @@ const Label3D: React.FC<{text: string; sub?: string; pos: [number, number, numbe
 };
 
 // ---------- 2D overlay pieces ----------
-const Cap: React.FC<{text: string; light?: boolean}> = ({text, light}) => (
+let CLEAN = false; // thumbnails: hide captions, chrome, labels and stamps
+const Cap: React.FC<{text: string; light?: boolean}> = ({text, light}) => CLEAN ? null : (
   <div style={{position: 'absolute', top: 236, left: 80, right: 80, textAlign: 'center', fontFamily: FONT, fontWeight: 500, fontSize: 50, lineHeight: 1.2, color: light ? DARK : INK}}>{text}</div>
 );
-const Chrome: React.FC<{light?: boolean; tag?: string}> = ({light, tag = 'LESSON 3 / 30'}) => (
+const Chrome: React.FC<{light?: boolean; tag?: string}> = ({light, tag = 'LESSON 3 / 30'}) => CLEAN ? null : (
   <>
     <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 600, fontSize: 22, letterSpacing: 5, color: light ? '#9a9a95' : '#6f6f6b'}}>{tag}</div>
     <div style={{position: 'absolute', bottom: 64, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 500, fontSize: 24, color: light ? '#a3a39e' : '#5f5f5b'}}>Educational only, not financial advice.</div>
   </>
 );
-const LN: React.FC<{label: string; value: React.ReactNode; color?: string; lc?: string; size?: number; align?: 'left' | 'center' | 'right'; style?: React.CSSProperties}> = ({label, value, color = INK, lc = GREY, size = 76, align = 'left', style}) => (
+const LN: React.FC<{label: string; value: React.ReactNode; color?: string; lc?: string; size?: number; align?: 'left' | 'center' | 'right'; style?: React.CSSProperties}> = ({label, value, color = INK, lc = GREY, size = 76, align = 'left', style}) => CLEAN ? null : (
   <div style={{textAlign: align, ...style}}>
     <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 24, letterSpacing: 3.5, color: lc}}>{label}</div>
     <div style={{fontFamily: FONT, fontWeight: 400, fontSize: size, letterSpacing: -1.5, color, lineHeight: 1.05, marginTop: 4, whiteSpace: 'nowrap'}}>{value}</div>
@@ -157,7 +158,7 @@ const InkFilter: React.FC<{id: string; scale?: number; freq?: number}> = ({id, s
     <feDisplacementMap in="SourceGraphic" in2="n" scale={scale} />
   </filter>
 );
-const Stamp: React.FC<{text: string; sub: string; color?: string}> = ({text, sub, color = RED}) => (
+const Stamp: React.FC<{text: string; sub: string; color?: string}> = ({text, sub, color = RED}) => CLEAN ? null : (
   <svg width={620} height={220} viewBox="0 0 620 220">
     <defs><InkFilter id="stamp" scale={7} freq={0.75} /></defs>
     <g filter="url(#stamp)">
@@ -412,7 +413,8 @@ const EndCard: React.FC = () => {
 
 const SCENES: Record<string, React.FC> = {Chapter, CardScene, Cubes, StackScene, Tiles, Flip, Bars, LightChart, InkWipe, EndCard};
 
-export const Gallery: React.FC<{scene: string}> = ({scene}) => {
+export const Gallery: React.FC<{scene: string; clean?: boolean}> = ({scene, clean}) => {
+  CLEAN = !!clean;
   const [ready, setReady] = useState(false);
   const [h] = useState(() => delayRender('fonts+star'));
   useEffect(() => {
