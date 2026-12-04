@@ -26,7 +26,7 @@ C.cylinder("hub", 0.06, 0.05, (0, 0, 0.07), steel, 0.01).parent = g
 C.star_decal("star", 0.14, (0, -0.42, 0.0405), parent=g)
 C.shadow_floor(0.0)
 C.studio(target=(0, 0, 1.0), key=0.6)
-C.camera((0.0, -5.0, 1.6), (0, 0, 1.0), lens=50)
+C.camera((0.0, -6.8, 1.75), (0, 0, 1.0), lens=50)
 def pose(t):
     g.rotation_euler = (math.radians(78), 0, math.radians(-14 + 5 * math.sin(2 * math.pi * t)))
     needle.rotation_euler = (0, 0, math.radians(-30 - 40 * math.sin(2 * math.pi * t)))

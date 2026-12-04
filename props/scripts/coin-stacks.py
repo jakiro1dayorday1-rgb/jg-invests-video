@@ -13,14 +13,15 @@ red = C.mat("red", C.RED, rough=0.3, coat=0.6)
 
 import random
 random.seed(3)
+red = C.mat("red", (0.72, 0.05, 0.05), rough=0.28, metal=0.3, coat=0.6)  # loss red (reads as red, not pink, under AgX)
 g = C.group("coins", (0, 0, 0))
 def stack(x, y, n, red_i=-1):
     for i in range(n):
         c = C.cylinder("c%.1f%.1f_%d" % (x, y, i), 0.42, 0.07, (x + random.uniform(-.025, .025), y + random.uniform(-.025, .025), 0.04 + i * 0.074), red if i == red_i else steel, 0.012)
         c.parent = g
-stack(0.0, 0.0, 12, red_i=7); stack(-1.0, 0.45, 7); stack(0.95, 0.5, 4)
+stack(0.0, 0.0, 12, red_i=7); stack(-1.0, 0.45, 7); stack(0.85, 0.55, 4)
 C.star_decal("star", 0.16, (0.0, 0.0, 0.04 + 11 * 0.074 + 0.036), parent=g)
 C.shadow_floor(0.0)
 C.studio(target=(0, 0, 0.5), key=0.6)
-C.camera((0.0, -5.8, 2.3), (0, 0.1, 0.45), lens=50)
+C.camera((0.0, -6.6, 2.5), (0, 0.15, 0.45), lens=50)
 C.run("coin-stacks", C.sway(g, (0, 0, math.radians(-8)), 10))

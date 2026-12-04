@@ -26,7 +26,6 @@ def die(name, loc):
             C.sphere(name + "p%d%d%d" % (n, a + 1, b + 1), 0.055, loc2, white, parent=d)
     return d
 d1 = die("d1", (-0.5, 0, 0.36)); d2 = die("d2", (0.55, -0.15, 0.95))
-C.star_decal("star", 0.12, (0.9, -0.6, 0.002))
 C.shadow_floor(0.0)
 C.studio(target=(0, 0, 0.6), key=0.6)
 C.camera((0.0, -5.6, 2.0), (0, 0, 0.6), lens=50)

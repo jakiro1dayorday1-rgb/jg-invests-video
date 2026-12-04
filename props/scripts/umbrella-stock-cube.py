@@ -15,8 +15,7 @@ g = C.group("um", (0, 0, 0))
 C.box("cube", (0.9, 0.9, 0.9), (0, 0, 0.45), white, 0.05, parent=g)
 u = C.group("umb", (0, 0, 1.45)); u.parent = g
 C.lathe("canopy", [(0, 0.62), (0.4, 0.55), (0.8, 0.34), (1.05, 0.08), (1.08, 0.0), (1.04, 0.02), (0.78, 0.3), (0.38, 0.5), (0, 0.57)], black, segs=8).parent = u
-C.cylinder("shaft", 0.018, 1.15, (0, 0, 0.1), steel, 0).parent = u
-C.torus("handle", 0.1, 0.022, (0.1, 0, -0.48), steel, rot=(math.radians(90), 0, 0), parent=u, arc=0.0)
+C.cylinder("shaft", 0.018, 1.08, (0, 0, 0.07), steel, 0).parent = u
 C.sphere("tip", 0.03, (0, 0, 0.66), steel, parent=u)
 C.star_decal("star", 0.14, (0.3, -0.451, 0.75), rot=(math.radians(90), 0, 0), parent=g)
 C.shadow_floor(0.0)

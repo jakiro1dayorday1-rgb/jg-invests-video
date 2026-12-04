@@ -34,7 +34,7 @@ C.star_decal('star', 0.16, (0, -0.55, 0.0705), parent=root)
 
 C.shadow_floor(-0.62)
 C.studio(target=(0, 0, 0.3), key=0.6)
-C.camera((0.0, -4.9, 2.6), (0, 0, 0.15), lens=50)
+C.camera((0.0, -6.6, 3.4), (0, 0, 0.15), lens=50)
 root.location = (0, 0, 0.35)
 root.rotation_euler = (math.radians(58), 0, 0)
 
