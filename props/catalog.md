@@ -12,7 +12,7 @@ Rule: each prop is the hero shot at most about once a week.
 | 3 | Hourglass with ink star etched | scripts/hourglass-ink-star.py | stills/hourglass-ink-star.png | loops/hourglass-ink-star.webm | done |
 | 4 | Expiration calendar, page tearing | scripts/expiration-calendar.py | stills/expiration-calendar.png | loops/expiration-calendar.webm | done |
 | 5 | Vault | scripts/vault.py | stills/vault.png | loops/vault.webm | done |
-| 6 | Lock on a stack of shares | | | | todo |
+| 6 | Lock on a stack of shares | scripts/lock-on-shares.py | stills/lock-on-shares.png | loops/lock-on-shares.webm | done |
 | 7 | Balance scales | | | | todo |
 | 8 | Glass pressure gauge | | | | todo |
 | 9 | Umbrella over a stock cube | | | | todo |
