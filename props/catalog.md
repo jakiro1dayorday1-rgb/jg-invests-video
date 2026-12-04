@@ -11,7 +11,7 @@ Rule: each prop is the hero shot at most about once a week.
 | 2 | Strike-price dial | scripts/strike-price-dial.py | stills/strike-price-dial.png | loops/strike-price-dial.webm | done |
 | 3 | Hourglass with ink star etched | scripts/hourglass-ink-star.py | stills/hourglass-ink-star.png | loops/hourglass-ink-star.webm | done |
 | 4 | Expiration calendar, page tearing | scripts/expiration-calendar.py | stills/expiration-calendar.png | loops/expiration-calendar.webm | done |
-| 5 | Vault | | | | todo |
+| 5 | Vault | scripts/vault.py | stills/vault.png | loops/vault.webm | done |
 | 6 | Lock on a stack of shares | | | | todo |
 | 7 | Balance scales | | | | todo |
 | 8 | Glass pressure gauge | | | | todo |
