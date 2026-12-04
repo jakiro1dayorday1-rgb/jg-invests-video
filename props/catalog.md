@@ -8,7 +8,7 @@ Rule: each prop is the hero shot at most about once a week.
 | # | Prop | Script | Still | Loop | Status |
 |---|---|---|---|---|---|
 | 1 | Glass contract card (CALL / PUT) | scripts/glass-contract-card.py | stills/glass-contract-card.png | loops/glass-contract-card.webm | done |
-| 2 | Strike-price dial | | | | todo |
+| 2 | Strike-price dial | scripts/strike-price-dial.py | stills/strike-price-dial.png | loops/strike-price-dial.webm | done |
 | 3 | Hourglass with ink star etched | | | | todo |
 | 4 | Expiration calendar, page tearing | | | | todo |
 | 5 | Vault | | | | todo |
