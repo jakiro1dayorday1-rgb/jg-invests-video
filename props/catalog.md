@@ -15,7 +15,7 @@ Rule: each prop is the hero shot at most about once a week.
 | 6 | Lock on a stack of shares | scripts/lock-on-shares.py | stills/lock-on-shares.png | loops/lock-on-shares.webm | done |
 | 7 | Balance scales | scripts/balance-scales.py | stills/balance-scales.png | loops/balance-scales.webm | done |
 | 8 | Glass pressure gauge | scripts/glass-pressure-gauge.py | stills/glass-pressure-gauge.png | loops/glass-pressure-gauge.webm | done |
-| 9 | Umbrella over a stock cube | | | | todo |
+| 9 | Umbrella over a stock cube | scripts/umbrella-stock-cube.py | stills/umbrella-stock-cube.png | loops/umbrella-stock-cube.webm | done |
 | 10 | Glass dice | | | | todo |
 | 11 | Coin stacks (steel + one red) | | | | todo |
 | 12 | Ink-star trophy / plaque | | | | todo |
