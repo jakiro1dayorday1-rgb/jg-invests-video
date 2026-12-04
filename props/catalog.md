@@ -14,7 +14,7 @@ Rule: each prop is the hero shot at most about once a week.
 | 5 | Vault | scripts/vault.py | stills/vault.png | loops/vault.webm | done |
 | 6 | Lock on a stack of shares | scripts/lock-on-shares.py | stills/lock-on-shares.png | loops/lock-on-shares.webm | done |
 | 7 | Balance scales | scripts/balance-scales.py | stills/balance-scales.png | loops/balance-scales.webm | done |
-| 8 | Glass pressure gauge | | | | todo |
+| 8 | Glass pressure gauge | scripts/glass-pressure-gauge.py | stills/glass-pressure-gauge.png | loops/glass-pressure-gauge.webm | done |
 | 9 | Umbrella over a stock cube | | | | todo |
 | 10 | Glass dice | | | | todo |
 | 11 | Coin stacks (steel + one red) | | | | todo |
