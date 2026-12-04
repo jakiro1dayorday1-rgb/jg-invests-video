@@ -6,3 +6,5 @@ minimal3d/gal/
 out/
 *.wav
 minimal3d/out/
+props/_preview/
+props/_frames/
