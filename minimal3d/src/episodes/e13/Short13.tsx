@@ -6,7 +6,7 @@ import {DarkStudio, PaperStudio, InkStar, Stamp, Label, Num, ContractCard, InkBl
 
 const FPS = 30;
 const f = (s: number) => Math.round(s * FPS);
-export const TOTAL13 = f(136.45);
+export const TOTAL13 = f(135.45); // last 1 s cut (breath), Josh 12/4
 const TRADE_TYPE = 'Covered call'; // top label: "Trade recap · <trade type>"
 const LOGO = 'e13/nebius_logo.png';
 
@@ -15,7 +15,7 @@ const T = {
   hook: [0, 7.4], chapter: [7.4, 10.7], shares: [10.7, 17.0], contract: [17.0, 21.5], math: [21.5, 30.3],
   covered: [30.3, 35.5], expiry: [35.5, 44.4], gauge: [44.4, 53.0], define: [53.0, 62.8], odds: [62.8, 67.8],
   ladder: [67.8, 84.7], downside: [84.7, 93.1], ticket: [93.1, 99.1], half: [99.1, 107.1], timeval: [107.1, 117.2],
-  guide: [117.2, 125.0], status: [125.0, 131.7], end: [131.7, 136.45],
+  guide: [117.2, 125.0], status: [125.0, 131.7], end: [131.7, 135.45],
 } as const;
 const LIGHT = new Set(['expiry', 'ladder']);
 const INKCUTS: number[] = [T.expiry[0], T.gauge[0], T.ladder[0], T.downside[0]];
