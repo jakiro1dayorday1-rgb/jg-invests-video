@@ -8,3 +8,4 @@ out/
 minimal3d/out/
 props/_preview/
 props/_frames/
+__pycache__/
