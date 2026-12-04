@@ -1,0 +1,19 @@
+{
+  "id": "example-bars",
+  "topic": "Bars template: compare 2-4 values (budgeting / investing pillars)",
+  "duration": 9,
+  "captions": [
+    [0.2, 3.0, "the 50/30/20 rule, on a $4,000 paycheck:"],
+    [3.0, 6.5, "$2,000 needs. $1,200 wants. $800 savings."],
+    [6.5, 9.0, "pay the $800 first."]
+  ],
+  "scenes": [
+    { "type": "bars", "start": 0, "end": 9, "stagger": 0.9,
+      "items": [
+        { "label": "NEEDS · 50%", "value": 2000, "count": 2000, "prefix": "$", "tone": "dim" },
+        { "label": "WANTS · 30%", "value": 1200, "count": 1200, "prefix": "$", "tone": "dim" },
+        { "label": "SAVINGS · 20%", "value": 800, "count": 800, "prefix": "$", "tone": "bright" }
+      ],
+      "note": "EXAMPLE · $4,000 MONTHLY TAKE-HOME", "note_at": 3.0 }
+  ]
+}

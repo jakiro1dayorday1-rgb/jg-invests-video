@@ -1,0 +1,28 @@
+{
+  "id": "example-iron-condor",
+  "topic": "Iron condor (template: multi-leg payoff, credit strategy)",
+  "duration": 16,
+  "captions": [
+    [0.2, 2.6, "want to get paid if a stock does nothing?"],
+    [2.6, 5.5, "sell a put spread and a call spread at once."],
+    [5.5, 8.5, "stay between $95 and $105, keep $130."],
+    [8.5, 11.5, "break out past a wing? max loss $370."],
+    [11.5, 16.0, "that's an iron condor."]
+  ],
+  "scenes": [
+    { "type": "payoff", "start": 0, "end": 11.6,
+      "header": "HYPOTHETICAL · 90/95/105/110 · CREDIT $1.30",
+      "legs": [
+        { "type": "put", "side": "long", "strike": 90, "premium": 0.4 },
+        { "type": "put", "side": "short", "strike": 95, "premium": 1.1 },
+        { "type": "call", "side": "short", "strike": 105, "premium": 1.0 },
+        { "type": "call", "side": "long", "strike": 110, "premium": 0.4 }
+      ],
+      "range": [85, 115],
+      "dot": [[5.6, 100], [7.4, 103], [9.0, 103], [10.8, 112]] },
+    { "type": "takeaway", "start": 11.8, "lines": [
+      { "text": "Max gain: $130.", "at": 11.8 },
+      { "text": "Max loss: $370.", "at": 12.6, "tone": "dim" } ] },
+    { "type": "endcard", "start": 14.2 }
+  ]
+}

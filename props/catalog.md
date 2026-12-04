@@ -1,0 +1,26 @@
+# Prop catalog
+
+Hero 3D props rendered once in Blender (`pip install bpy`, Cycles CPU) and reused in Remotion. Full list and reuse map: project doc `claude/Prop Library.md`.
+
+Folders: `scripts/` (one `<prop>.py` each), `stills/` (high-res, transparent background), `loops/` (3–4 s, alpha).
+Rule: each prop is the hero shot at most about once a week.
+
+| # | Prop | Script | Still | Loop | Status |
+|---|---|---|---|---|---|
+| 1 | Glass contract card (CALL / PUT) | | | | todo |
+| 2 | Strike-price dial | | | | todo |
+| 3 | Hourglass with ink star etched | | | | todo |
+| 4 | Expiration calendar, page tearing | | | | todo |
+| 5 | Vault | | | | todo |
+| 6 | Lock on a stack of shares | | | | todo |
+| 7 | Balance scales | | | | todo |
+| 8 | Glass pressure gauge | | | | todo |
+| 9 | Umbrella over a stock cube | | | | todo |
+| 10 | Glass dice | | | | todo |
+| 11 | Coin stacks (steel + one red) | | | | todo |
+| 12 | Ink-star trophy / plaque | | | | todo |
+| 13 | House | | | | todo |
+| 14 | Gold bar | | | | todo |
+| 15 | Shopping bag + receipt | | | | todo |
+
+`_test_hourglass_coins` = Dec 3 feasibility test (1080×1920, 32 samples, 56 s on 2 CPUs).
