@@ -49,7 +49,9 @@ Per-format mapping:
 - Trade recap: CardScene trade card (ticker, CALL/PUT, strike + expiry, entry → exit), result % via Flip in green or red, LightChart only from the numbers Josh gave.
 
 ## Hero props (Blender)
-Use a finished prop from `../props/` (see `catalog.md`) as the one "wow" shot when the topic fits: place the transparent still or loop in Remotion and add the camera push, parallax and captions on top. Never render a new Blender prop inside a production run; the weekly prop task builds them. Each prop is the hero shot at most about once a week.
+Use a finished prop from `../props/` (see `catalog.md`) as the one "wow" shot when the topic fits: drop it in with `<PropHero slug="vault" top={560} width={760} />` from `src/PropHero.tsx` (plays `props/loops/<slug>.webm` with transparency and a slow push; `still` uses the PNG), then put the labels, numbers and captions on top in Remotion (each prop's blank label area is listed in `../props/catalog.md` / the Prop Library doc). `public/props` links to `../props`, so nothing needs copying. Never render a new Blender prop inside a production run.
+- Pick by topic, e.g. vault = cash-secured puts / emergency fund, hourglass = theta / time, calendar = expiration / news dates, gauge = IV / VIX, coin stacks = premium / max loss, lock on shares = covered calls / HOLD, scales = this-vs-that, umbrella = hedging, dice = probability, house = mortgages / rent vs. buy, gold bar = safe havens, shopping bag = inflation / CPI, trophy = milestones, contract card = any trade or lesson card, dial = strikes.
+- Once a week max per prop: check `../props/usage.md` before choosing; after Josh approves the video, add a line there (date, video #, slug, series) and commit it with the episode.
 
 ## Rendering
 - `cd minimal3d && npm install` (Remotion 4.0.545, @remotion/three, three 0.170, @react-three/fiber 8).
