@@ -19,7 +19,7 @@ Rule: each prop is the hero shot at most about once a week.
 | 10 | Glass dice | scripts/glass-dice.py | stills/glass-dice.png | loops/glass-dice.webm | done |
 | 11 | Coin stacks (steel + one red) | scripts/coin-stacks.py | stills/coin-stacks.png | loops/coin-stacks.webm | done |
 | 12 | Ink-star trophy / plaque | scripts/ink-star-trophy.py | stills/ink-star-trophy.png | loops/ink-star-trophy.webm | done |
-| 13 | House | | | | todo |
+| 13 | House | scripts/house.py | stills/house.png | loops/house.webm | done |
 | 14 | Gold bar | | | | todo |
 | 15 | Shopping bag + receipt | | | | todo |
 
