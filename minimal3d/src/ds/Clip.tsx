@@ -230,14 +230,13 @@ export const Clip: React.FC = () => {
           </div>
 
           {/* chrome */}
-          <div style={{position: 'absolute', top: 58, left: 70, fontFamily: F, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: GREY}}>DAILY SLICE EXPLAINS · WHAT IF</div>
           <div style={{position: 'absolute', top: 44, right: 60, display: 'flex', alignItems: 'center', gap: 14, opacity: brandO}}>
             <SliceMark />
             <div style={{fontFamily: F, lineHeight: 1}}><div style={{fontWeight: 800, fontSize: 30, color: INK, letterSpacing: 1}}>DAILY</div><div style={{fontWeight: 600, fontSize: 20, color: SAFF, letterSpacing: 7, marginTop: 2}}>SLICE</div></div>
           </div>
-          <div style={{position: 'absolute', bottom: 34, left: 70, right: 70, display: 'flex', justifyContent: 'space-between', fontFamily: F, fontSize: 19, color: '#6c707a'}}>
-            <span><b style={{color: SAFF, letterSpacing: 3, fontWeight: 700}}>SOURCE </b>S&amp;P 500 total return, monthly · chart shape ILLUSTRATIVE in this mock</span>
-            <span>Hypothetical, based on historical prices. Not financial advice.</span>
+          <div style={{position: 'absolute', bottom: 28, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 4, fontFamily: F, color: '#6c707a'}}>
+            <span style={{fontSize: 19}}><b style={{color: SAFF, letterSpacing: 3, fontWeight: 700}}>SOURCE </b>S&amp;P 500 total return, monthly · chart shape ILLUSTRATIVE in this mock</span>
+            <span style={{fontSize: 14, color: '#80848d'}}>Hypothetical, based on historical prices. Not financial advice.</span>
           </div>
         </>
       )}
