@@ -2,7 +2,7 @@
 // Hook (gold slice) -> match cut to the 3D chart panel -> 2008 crash + headline -> zoom-out reveal.
 // Chart shape is ILLUSTRATIVE (src/ds/data.ts); deposit totals are exact ($100 x months).
 import React, {useEffect, useMemo, useState} from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, delayRender, continueRender} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
@@ -14,7 +14,10 @@ import '@fontsource/inter-tight/700.css';
 import '@fontsource/inter-tight/800.css';
 import {INDEX, PORT, PAID, MONTHS, yearOf} from './data';
 
-export const CLIP_TOTAL = 450;
+export const CLIP_TOTAL = 500;
+// voice-timed: the hook holds for 36 frames so the narration can finish before the match cut
+export const HOLD_AT = 90, HOLD = 36;
+const useF = () => { const raw = useCurrentFrame(); return {raw, f: raw < HOLD_AT ? raw : Math.max(HOLD_AT, raw - HOLD)}; };
 const F = "'Inter Tight', sans-serif";
 const SAFF = '#FFC83E', RED = '#E5484D', GREY = '#8E9198', INK = '#F2F2EE', BG = '#0b0c0f';
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -104,7 +107,7 @@ const SliceMark: React.FC<{size?: number}> = ({size = 58}) => (
     <polygon points="-50.7,122.5 -62,129 -73.3,122.5 -73.3,109.5 -62,103 -50.7,109.5" strokeWidth={12} /><polygon points="73.3,117.5 62,124 50.7,117.5 50.7,104.5 62,98 73.3,104.5" strokeWidth={12} /><polygon points="19.9,208 6,216 -7.9,208 -7.9,192 6,184 19.9,192" strokeWidth={12} /></g></svg>
 );
 const Cap: React.FC<{text: string; at: number; out?: number; split?: number; at2?: number}> = ({text, at, out = 99999, split = 999, at2 = 0}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const {f} = useF(); const {fps} = useVideoConfig();
   const words = text.split(' ');
   const o = lin(f, out, out + 8, 1, 0);
   return (
@@ -115,7 +118,7 @@ const Cap: React.FC<{text: string; at: number; out?: number; split?: number; at2
 };
 
 export const Clip: React.FC = () => {
-  const f = useCurrentFrame(); const {fps, width, height} = useVideoConfig();
+  const {f, raw} = useF(); const {fps, width, height} = useVideoConfig();
   const [ready, setReady] = useState(false);
   const [hd] = useState(() => delayRender('fonts'));
   useEffect(() => { Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px "Inter Tight"`))).then(() => { setReady(true); continueRender(hd); }); }, [hd]);
@@ -155,7 +158,7 @@ export const Clip: React.FC = () => {
   const sIn = spring({frame: f, fps, config: {damping: 13, mass: 0.9}});
   const mc = lin(f, 100, 132, 0, 1, Easing.inOut(Easing.cubic));
   const slicePos: [number, number, number] = [interpolate(mc, [0, 1], [0, 3.55]), interpolate(mc, [0, 1], [1.35 + (1 - sIn) * -1.2, 3.25]), interpolate(mc, [0, 1], [0, 0.4])];
-  const sliceRot: [number, number, number] = [interpolate(mc, [0, 1], [0.15, 0]), interpolate(mc, [0, 1], [0.35 + f * 0.035, Math.PI * 2]), interpolate(mc, [0, 1], [0.12, 0])];
+  const sliceRot: [number, number, number] = [interpolate(mc, [0, 1], [0.15, 0]), interpolate(mc, [0, 1], [0.35 + raw * 0.035, Math.PI * 2]), interpolate(mc, [0, 1], [0.12, 0])];
   const sliceS = interpolate(mc, [0, 0.85, 1], [0.85 * sIn, 0.16, 0.0001]);
   const brandO = lin(f, 124, 134);
 
@@ -179,6 +182,7 @@ export const Clip: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: BG}}>
+      <Audio src={staticFile('ds/whatif_mix.wav')} />
       {ready && (
         <>
           <ThreeCanvas width={width} height={height} shadows gl={{antialias: true}} camera={{fov: 32, near: 0.1, far: 100, position: [0, cy, cz]}}>
