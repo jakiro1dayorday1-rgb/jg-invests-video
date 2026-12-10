@@ -6,6 +6,8 @@ import {Minimal, MIN_TOTAL} from './Minimal';
 import {Gallery} from './Gallery';
 import {PropTest} from './PropTest';
 import {HookDemo13, HOOK_DEMO_LEN} from './hook/HookDemo13';
+import {HookAA, HookBB, HookCC, MIN_HOOK_LEN} from './hook/MinimalHooks';
+import {VwapDemo, VWAP_DEMO_LEN} from './hook/VwapScene';
 import {Short13, TOTAL13} from './episodes/e13/Short13';
 const Root: React.FC = () => (
   <>
@@ -16,6 +18,10 @@ const Root: React.FC = () => (
     <Composition id="E13" component={Short13} durationInFrames={TOTAL13} fps={30} width={1080} height={1920} />
     <Composition id="PropTest" component={PropTest} durationInFrames={120} fps={30} width={1080} height={1920} />
     <Composition id="HookDemo13" component={HookDemo13} durationInFrames={HOOK_DEMO_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="HookA" component={HookAA} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="HookB" component={HookBB} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="HookC" component={HookCC} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="VwapDemo" component={VwapDemo} durationInFrames={VWAP_DEMO_LEN} fps={30} width={1080} height={1920} />
   </>
 );
 registerRoot(Root);
