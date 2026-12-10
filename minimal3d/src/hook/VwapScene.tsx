@@ -13,14 +13,15 @@ export type Bar = {o: number; h: number; l: number; c: number; v: number};
 export type Cue = {at: number; target: 'vwap' | 'upper' | 'lower' | 'price'; label: string; bar: number};
 type Line = (number | null)[];
 
-export const vwapBands = (bars: Bar[], k = 1) => {
+// line: optional traced VWAP (e.g. from tools/trace_tv.py); bands are then centred on it
+export const vwapBands = (bars: Bar[], k = 1, line?: (number | null)[]) => {
   let pv = 0, vv = 0, pv2 = 0;
   const vwap: Line = [], up: Line = [], lo: Line = [];
   for (const b of bars) {
     const tp = (b.h + b.l + b.c) / 3;
     pv += tp * b.v; vv += b.v; pv2 += tp * tp * b.v;
-    const m = pv / vv;
-    const sd = Math.sqrt(Math.max(0, pv2 / vv - m * m));
+    const m = line?.[vwap.length] ?? pv / vv;
+    const sd = Math.sqrt(Math.max(0, pv2 / vv - 2 * m * (pv / vv) + m * m));
     vwap.push(m); up.push(m + k * sd); lo.push(m - k * sd);
   }
   return {vwap, up, lo};
@@ -42,10 +43,10 @@ export const demoBars = (): Bar[] => {
   return out;
 };
 
-export const VwapChart: React.FC<{bars: Bar[]; cues: Cue[]; top?: number; height?: number; note?: string}> = ({bars, cues, top = 560, height = 900, note}) => {
+export const VwapChart: React.FC<{bars: Bar[]; cues: Cue[]; top?: number; height?: number; note?: string; vwapLine?: (number | null)[]; times?: {bar: number; label: string}[]; width?: number}> = ({bars, cues, top = 560, height = 900, note, vwapLine, times, width = 960}) => {
   const fr = useCurrentFrame();
-  const W = 960, L = 60, N = bars.length;
-  const {vwap, up, lo} = vwapBands(bars);
+  const W = width, L = 60, N = bars.length;
+  const {vwap, up, lo} = vwapBands(bars, 1, vwapLine);
   const hi = Math.max(...bars.map((b) => b.h), ...(up as number[])), low = Math.min(...bars.map((b) => b.l), ...(lo as number[]));
   const pad = (hi - low) * 0.08;
   const Y = (v: number) => height - ((v - (low - pad)) / (hi - low + 2 * pad)) * height;
@@ -108,7 +109,8 @@ export const VwapChart: React.FC<{bars: Bar[]; cues: Cue[]; top?: number; height
             );
           })}
         </svg>
-        {note ? <div style={{position: 'absolute', left: 0, top: height + 16, fontFamily: FONT, fontSize: 20, letterSpacing: 2, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase'}}>{note}</div> : null}
+        {times?.map((t) => <div key={t.bar} style={{position: 'absolute', left: X(t.bar) - 60, width: 120, top: height + 14, textAlign: 'center', fontFamily: FONT, fontSize: 22, color: 'rgba(255,255,255,0.35)'}}>{t.label}</div>)}
+        {note ? <div style={{position: 'absolute', left: 0, top: height + (times ? 56 : 16), fontFamily: FONT, fontSize: 20, letterSpacing: 2, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase'}}>{note}</div> : null}
       </div>
     </AbsoluteFill>
   );
