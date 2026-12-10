@@ -1,6 +1,6 @@
 // Lean cover builder (Josh, 12/10/2026). The production way to make every video's cover.
 // Rules: Brand Guide "Thumbnails (covers)". 1-3 headline words, one boxed word, small star,
-// at most one tiny grey line. One base on every cover: grey paper at the top fading to black.
+// at most one tiny grey line. One base on every cover: light paper (Josh, 12/10/2026; "fade" still available).
 //
 // Usage:  node thumbs/lean_cover.mjs cover.json [out.png]
 // cover.json fields (all optional except style):
@@ -13,7 +13,7 @@
 //   source: B tiny grey line under the headline: real figures "NBIS · DEC", hypotheticals "MADE-UP EXAMPLE"
 //   stamp:  D stamp word ("BUY", "SELL", "HOLD", "ASSIGNED"…); stampColor: "green" | "red" | "grey"
 //   hero:   path to a 3D plate PNG (gallery.mjs --clean) for A / D / F-without-photo; centered in the middle band
-//   base:   "fade" (default: grey paper fading to black) | "light" (grey paper all the way down, black star; Josh's 12/10 comparison)
+//   base:   "light" (DEFAULT, Josh 12/10/2026: light paper all the way down, black star) | "fade" (the older grey paper fading to black)
 //   photo:  F only: path to a photo Josh supplies (licensed, grayscale cut-out on transparent bg). If absent, the cover gets a
 //           big "ADD PHOTO HERE" slot with the safest sources, as a reminder for Josh (never post that version).
 //   who:    F only: who/what the photo should show, printed in the reminder slot, e.g. "Fed Chair at the podium"
@@ -86,7 +86,7 @@ switch (spec.style) {
     throw new Error('style must be A, B, D, S4 or F');
 }
 
-const light = spec.base === 'light';
+const light = spec.base !== 'fade';
 const STAR_INK = light ? 'filter:invert(1);' : '';
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600;700;800&display=swap" rel="stylesheet">
