@@ -1,0 +1,10 @@
+import {bundle} from '@remotion/bundler';
+import {renderMedia, selectComposition} from '@remotion/renderer';
+import path from 'path';
+const here = path.dirname(new URL(import.meta.url).pathname);
+const serveUrl = await bundle({entryPoint: path.join(here,'src/Root.tsx'), publicDir: path.join(here,'public')});
+const o={browserExecutable:'/usr/bin/google-chrome',chromiumOptions:{gl:'swangle'},timeoutInMilliseconds:120000};
+const c = await selectComposition({serveUrl,id:'E6',...o});
+const t=Date.now(); let last=-1;
+await renderMedia({composition:c,serveUrl,codec:'h264',crf:16,concurrency:2,outputLocation:path.join(here,'out/e6/jg-invests_6_lesson-4-in-at-out-of-the-money.mp4'),onProgress:({progress})=>{const p=Math.floor(progress*10);if(p!==last){last=p;console.log(p*10+'%')}},...o});
+console.log('done',Math.round((Date.now()-t)/1000)+'s');

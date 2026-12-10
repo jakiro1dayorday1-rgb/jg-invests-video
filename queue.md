@@ -7,7 +7,7 @@ Weekly mix (from Content Pillars): Mon options lesson · Tue money basics · Wed
 - [ ] Lesson 1: What an option actually is
 - [ ] Lesson 2: Calls vs. puts
 - [ ] Lesson 3: Strike price, expiration, premium
-- [ ] Lesson 4: In / at / out of the money
+- [x] Lesson 4: In / at / out of the money (2026-12-10, #6, minimal3d/src/episodes/e6/Lesson4.tsx)
 - [ ] Lesson 5: Reading an options chain
 - [ ] Lesson 6: Intrinsic vs. extrinsic value
 - [ ] Lesson 7: Why options lose value over time (theta)

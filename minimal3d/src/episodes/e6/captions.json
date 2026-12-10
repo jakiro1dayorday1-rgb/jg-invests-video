@@ -1,0 +1,392 @@
+[
+{
+"t": "On the same stock,",
+"s": 0.0,
+"e": 1.04
+},
+{
+"t": "one option could have major",
+"s": 1.36,
+"e": 2.78
+},
+{
+"t": "gains while another expires",
+"s": 2.78,
+"e": 4.36
+},
+{
+"t": "worthless and one variable",
+"s": 4.36,
+"e": 6.1
+},
+{
+"t": "determines that,",
+"s": 6.1,
+"e": 6.9
+},
+{
+"t": "the strike price.",
+"s": 7.14,
+"e": 7.92
+},
+{
+"t": "Welcome to lesson 4/30 of",
+"s": 8.22,
+"e": 9.94
+},
+{
+"t": "learning options.",
+"s": 9.94,
+"e": 10.58
+},
+{
+"t": "I use real numbers so I can see",
+"s": 10.92,
+"e": 12.4
+},
+{
+"t": "where the risk actually sits.",
+"s": 12.4,
+"e": 13.88
+},
+{
+"t": "Three labels tell you where the",
+"s": 14.2,
+"e": 15.94
+},
+{
+"t": "strike is compared to the stock",
+"s": 15.94,
+"e": 17.32
+},
+{
+"t": "price.",
+"s": 17.32,
+"e": 17.7
+},
+{
+"t": "For a call,",
+"s": 18.0,
+"e": 18.56
+},
+{
+"t": "in the money means the strike",
+"s": 18.86,
+"e": 20.38
+},
+{
+"t": "is below the stock price.",
+"s": 20.38,
+"e": 21.92
+},
+{
+"t": "At the money means they're",
+"s": 22.22,
+"e": 23.42
+},
+{
+"t": "about the same.",
+"s": 23.42,
+"e": 24.16
+},
+{
+"t": "Out of the money means the",
+"s": 24.46,
+"e": 25.74
+},
+{
+"t": "strike is above it.",
+"s": 25.74,
+"e": 26.62
+},
+{
+"t": "For puts,",
+"s": 26.74,
+"e": 27.28
+},
+{
+"t": "all of these flip.",
+"s": 27.6,
+"e": 28.38
+},
+{
+"t": "So here's an example.",
+"s": 28.68,
+"e": 29.58
+},
+{
+"t": "A stock is at $100,",
+"s": 29.58,
+"e": 30.84
+},
+{
+"t": "and I'm looking at 3 calls,",
+"s": 30.84,
+"e": 32.7
+},
+{
+"t": "30 days out.",
+"s": 33.18,
+"e": 33.84
+},
+{
+"t": "The $95 strike costs $7.50.",
+"s": 34.08,
+"e": 35.98
+},
+{
+"t": "The $100 strike costs $4.",
+"s": 36.34,
+"e": 37.8
+},
+{
+"t": "The $105 strike costs $2.",
+"s": 38.12,
+"e": 40.04
+},
+{
+"t": "One contract covers 100 shares.",
+"s": 40.34,
+"e": 42.12
+},
+{
+"t": "The $95 call is in the money.",
+"s": 42.42,
+"e": 44.1
+},
+{
+"t": "$5 of its price is real value",
+"s": 44.4,
+"e": 46.9
+},
+{
+"t": "right now.",
+"s": 46.9,
+"e": 47.28
+},
+{
+"t": "That's called intrinsic value.",
+"s": 47.52,
+"e": 48.8
+},
+{
+"t": "The other $2.50 is time.",
+"s": 49.12,
+"e": 50.46
+},
+{
+"t": "The $105 call is all time and",
+"s": 50.76,
+"e": 53.06
+},
+{
+"t": "no value yet.",
+"s": 53.06,
+"e": 53.82
+},
+{
+"t": "Say the stock ends at $103.",
+"s": 54.08,
+"e": 55.7
+},
+{
+"t": "The $95 call is worth $8,",
+"s": 56.08,
+"e": 57.98
+},
+{
+"t": "I'm up $50.",
+"s": 58.36,
+"e": 58.84
+},
+{
+"t": "The $100 call is worth $3,",
+"s": 59.0,
+"e": 60.9
+},
+{
+"t": "I'm down $100.",
+"s": 61.36,
+"e": 61.98
+},
+{
+"t": "The $105 call expires worthless",
+"s": 62.26,
+"e": 64.28
+},
+{
+"t": "and I'm down $200.",
+"s": 64.28,
+"e": 65.38
+},
+{
+"t": "Now say it ends at $108.",
+"s": 65.94,
+"e": 67.38
+},
+{
+"t": "The $95 call is up $550.",
+"s": 67.72,
+"e": 69.52
+},
+{
+"t": "The $100 call is up $400,",
+"s": 69.92,
+"e": 71.42
+},
+{
+"t": "and the $105 call is up $100.",
+"s": 71.42,
+"e": 73.58
+},
+{
+"t": "Now here's the catch.",
+"s": 74.0,
+"e": 74.7
+},
+{
+"t": "The cheaper call isn't the",
+"s": 75.1,
+"e": 76.5
+},
+{
+"t": "safer one.",
+"s": 76.5,
+"e": 76.98
+},
+{
+"t": "It needs the biggest move.",
+"s": 77.3,
+"e": 78.24
+},
+{
+"t": "It only breaks even at $107,",
+"s": 78.52,
+"e": 80.42
+},
+{
+"t": "while the $95 call breaks even",
+"s": 80.42,
+"e": 82.36
+},
+{
+"t": "at $102.50.",
+"s": 82.36,
+"e": 83.7
+},
+{
+"t": "And as a buyer the most you can",
+"s": 84.02,
+"e": 85.36
+},
+{
+"t": "lose is the premium which is $750",
+"s": 85.36,
+"e": 87.76
+},
+{
+"t": "on the in the money call",
+"s": 88.5,
+"e": 90.02
+},
+{
+"t": "against $200 on the cheap one.",
+"s": 90.02,
+"e": 92.2
+},
+{
+"t": "It's not an exact science.",
+"s": 92.52,
+"e": 93.7
+},
+{
+"t": "Real premium shifts with time",
+"s": 94.0,
+"e": 95.82
+},
+{
+"t": "and volatility,",
+"s": 95.82,
+"e": 96.32
+},
+{
+"t": "and that's the Greeks later in",
+"s": 96.7,
+"e": 98.32
+},
+{
+"t": "the series.",
+"s": 98.32,
+"e": 98.74
+},
+{
+"t": "To recap:",
+"s": 98.74,
+"e": 99.4
+},
+{
+"t": "In the money costs more and has",
+"s": 99.74,
+"e": 101.26
+},
+{
+"t": "value now.",
+"s": 101.26,
+"e": 101.86
+},
+{
+"t": "Out of the money costs less and",
+"s": 102.22,
+"e": 104.12
+},
+{
+"t": "needs a bigger move.",
+"s": 104.12,
+"e": 104.94
+},
+{
+"t": "Before today did you think a",
+"s": 105.24,
+"e": 106.44
+},
+{
+"t": "cheaper option meant less risk?",
+"s": 106.44,
+"e": 107.92
+},
+{
+"t": "Tell me below and I'll respond.",
+"s": 108.24,
+"e": 109.44
+},
+{
+"t": "Next is lesson five.",
+"s": 109.8,
+"e": 110.72
+},
+{
+"t": "Reading an options chain and",
+"s": 111.16,
+"e": 112.46
+},
+{
+"t": "later on the Greeks.",
+"s": 112.46,
+"e": 113.28
+},
+{
+"t": "If any part of this lesson is",
+"s": 113.5,
+"e": 114.68
+},
+{
+"t": "unclear tell me below and I'll",
+"s": 114.68,
+"e": 116.36
+},
+{
+"t": "respond with additional insight.",
+"s": 116.36,
+"e": 117.5
+}
+]
