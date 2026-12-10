@@ -29,3 +29,8 @@ The look is defined in `minimal3d/STYLE.md`; read it before building any video a
 - **New scene type:** add a function to `SCENES` in `engine/frame.js`, document it in `docs/SPEC.md`, and add a template in `examples/`.
 - **Manim** (after full setup), for math-heavy animation such as Greeks curves: `manim -qh --resolution 1080,1920 --fps 30 scene.py Name`, then cut the clip into the episode with ffmpeg.
 - **Remotion** (after full setup) has to use Playwright's Chromium: `--browser-executable "$(node -e "console.log(require('playwright').chromium.executablePath())")"`.
+
+## Working with Josh (Josh, 12/10/2026)
+- Before suggesting a workaround or sending Josh anywhere, check whether what he already has works, and lead with that.
+- If something can't be done (tool refuses, account limit), say so in one line with the exact error. Don't send him to try it elsewhere unless you know it works there.
+- No circles: one clear answer, then stop.
