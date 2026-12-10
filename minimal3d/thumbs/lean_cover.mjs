@@ -13,6 +13,7 @@
 //   source: B tiny grey line under the headline: real figures "NBIS · DEC", hypotheticals "MADE-UP EXAMPLE"
 //   stamp:  D stamp word ("BUY", "SELL", "HOLD", "ASSIGNED"…); stampColor: "green" | "red" | "grey"
 //   hero:   path to a 3D plate PNG (gallery.mjs --clean) for A / D / F-without-photo; centered in the middle band
+//   base:   "fade" (default: grey paper fading to black) | "light" (grey paper all the way down, black star; Josh's 12/10 comparison)
 //   photo:  F only: path to a photo Josh supplies (licensed, grayscale cut-out on transparent bg). If absent, `hero` is used.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -68,11 +69,14 @@ switch (spec.style) {
     throw new Error('style must be A, B, D, S4 or F');
 }
 
+const light = spec.base === 'light';
+const STAR_INK = light ? 'filter:invert(1);' : '';
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600;700;800&display=swap" rel="stylesheet">
 <style>body{margin:0}
 .t{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Inter Tight',sans-serif;color:#111;
 background:radial-gradient(120% 70% at 50% 18%,#d9d9d6 0%,#a9a9a6 45%,#5e5e5c 75%,#1a1a1a 100%)}
+.t.light{background:radial-gradient(130% 80% at 50% 20%,#efefec 0%,#dcdcd8 55%,#c4c4c0 100%)}
 .fade{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,.6) 35%,#0a0a0a 58%);z-index:2}
 .z{position:absolute;left:0;right:0;z-index:3;display:flex;justify-content:center;align-items:center}
 .h{font-weight:800;letter-spacing:-4px;white-space:nowrap}
@@ -80,7 +84,7 @@ background:radial-gradient(120% 70% at 50% 18%,#d9d9d6 0%,#a9a9a6 45%,#5e5e5c 75
 .grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.5;mix-blend-mode:overlay}
 .tag{font-size:30px;font-weight:600;letter-spacing:7px;color:#3a3a39}
 .box{background:#111;color:#f2f2f2;padding:6px 30px 16px}
-</style></head><body><div class="t">${body}<div class="fade"></div><img class="star" src="${STAR}">
+</style></head><body><div class="t${light ? ' light' : ''}">${body}${light ? '' : '<div class="fade"></div>'}<img class="star" style="${STAR_INK}" src="${STAR}">
 <svg class="grain" width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#g)"/></svg>
 </div></body></html>`;
 
