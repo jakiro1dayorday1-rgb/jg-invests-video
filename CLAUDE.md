@@ -15,7 +15,7 @@ To keep runs cheap: copy and adapt existing scenes from `minimal3d/src/Gallery.t
 
 ## House style: Minimal 3D (Josh, 12/4/2026)
 The look is defined in `minimal3d/STYLE.md`; read it before building any video and follow it over anything else in this file. Build videos in Remotion from `minimal3d/` (scene library `src/Gallery.tsx`, worked example `src/Minimal.tsx`) plus finished Blender props from `props/`. The older spec engine in `engine/` (dark 2D charts, star watermark) is retired for new videos; use it only if Josh asks for the old look.
-- Footer on every video: "Educational only, not financial advice."
+- On screen (Josh, 12/10/2026): no header; only "Not financial advice", small and faint at the bottom (see STYLE.md "On-screen text").
 - Captions: one line, sentence case, upper third. They double as the voiceover script.
 - Length: 45–75 s by default (shorter only for quick tips/news; 90 s+ only for worked trades).
 

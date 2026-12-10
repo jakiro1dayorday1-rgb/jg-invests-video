@@ -68,3 +68,17 @@ The hook must move on its own, not rely on the voiceover. Use `src/hook/HookKit.
 - Charts in the hook use only real or computed numbers (payoff math from the trade, sourced prices) and say what they are in a small note; illustrative shapes are labeled "made-up example".
 - Keep the caption band (y 300–420) and everything below y ≈ 1600 clear in the hook.
 - Flicker rule still applies: no CSS-3D element (3D card, tilted gauge) inside HookStage or Depth (they use transforms); put a 3D card or a Blender prop (PropHero) outside them.
+
+## On-screen text (Josh, 12/10/2026; replaces the footer and the "Trade recap · <kind>" label rules here and in the Brand Guide)
+- No header or series label at the top of the video.
+- The only fixed on-screen text: "Not financial advice", small and faint near the bottom (`NotAdvice` in `src/hook/MinimalHooks.tsx`: Inter Tight 22 px, white at 32% opacity, bottom 64 px). Captions and post text keep their own disclaimer lines as before.
+- Hooks stay minimal: the graph, the one number, and the moving captions. No chips, tables or stamps on the first screen. Options under review: `src/hook/MinimalHooks.tsx` (HookA/HookB, and HookA2/HookB2 with word-pop captions and an impact ring).
+
+## Charts (Josh, 12/10/2026): use this style for ALL graphs until Josh approves another
+- The VWAP chart in `src/hook/VwapScene.tsx` (composition "VwapDemo") is the house chart: green/red candles, white VWAP line, dashed white upper/lower bands with a faint fill, slow push toward the latest pointer.
+- Pointers: when the dialogue names a line or level ("VWAP", "upper band", "lower band", a price), a brush-ink arrow + short label lands on it at that word's timestamp, the line thickens while pointed at, and the previous pointer fades. Cues come from the voiceover's word timestamps.
+- Data: real OHLCV only (or clearly labeled "Made-up example"). VWAP and bands are computed in code (`vwapBands`).
+
+## "Day X of learning trading" charts (Josh, 12/10/2026)
+- ALWAYS remind Josh, in the script delivery and again when asking for the recording: "Export today's 5-min chart data as a CSV from TradingView or thinkorswim and attach it with your recording." With the CSV, draw the chart with `VwapChart` (candles, VWAP, bands, pointers).
+- Fallback if no CSV: pull the chart yourself as a TradingView widget screenshot (Playwright on an HTML page using https://s3.tradingview.com/tv.js, the day's symbol and interval, `studies: [{id: "VWAP@tv-basicstudies"}]`, dark theme, top toolbar hidden; wait ~15 s; deviceScaleFactor 2) and show it with `ScreenshotCard` in `src/hook/ScreenshotScene.tsx` (composition "ShotDemo"): a framed card about 900 px wide (not full screen), a small credit line "Chart: TradingView · <symbol> · <interval> · <date>", and short supporting text under the card timed to the dialogue. No arrows on the screenshot. Supporting text says only what the chart visibly shows.
