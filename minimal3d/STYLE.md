@@ -67,3 +67,4 @@ The hook must move on its own, not rely on the voiceover. Use `src/hook/HookKit.
 - The camera never sits still: HookStage push + Depth parallax layers, plus one LightSweep.
 - Charts in the hook use only real or computed numbers (payoff math from the trade, sourced prices) and say what they are in a small note; illustrative shapes are labeled "made-up example".
 - Keep the caption band (y 300–420) and everything below y ≈ 1600 clear in the hook.
+- Flicker rule still applies: no CSS-3D element (3D card, tilted gauge) inside HookStage or Depth (they use transforms); put a 3D card or a Blender prop (PropHero) outside them.
