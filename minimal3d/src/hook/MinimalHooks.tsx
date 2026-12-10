@@ -140,3 +140,56 @@ export const withAudio = (C: React.FC): React.FC => () => (
   </AbsoluteFill>
 );
 export const HookAA = withAudio(HookA), HookBB = withAudio(HookB), HookCC = withAudio(HookC);
+
+// ---- upgraded A and B (attention boosters) ----
+import {WordCaptions, useKick, Ring} from './Attention';
+const IMPACT = 2.15; // the line reaches the $170 cap here
+
+export const HookA2: React.FC = () => {
+  const fr = useCurrentFrame();
+  const kick = useKick(IMPACT);
+  const push = (1 + interpolate(fr, [0, MIN_HOOK_LEN], [0, 0.07], clamp)) * kick;
+  const punch = interpolate(fr, [0, 8], [1.1, 1], {...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1)});
+  const pulse = 1 + 0.08 * Math.max(0, Math.sin(Math.min(1, Math.max(0, (fr - IMPACT * 30) / 10)) * Math.PI));
+  const W = 860, H = 480, L = 110, T = 900;
+  const {tip} = useLine(0.1, 2.9, W, H);
+  return (
+    <AbsoluteFill>
+      <DarkStudio />
+      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '50% 55%'}}>
+        <div style={{position: 'absolute', top: 520, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${punch * pulse})`}}>
+          <Num size={230} weight={600} color={GREEN_D} style={{filter: `drop-shadow(0 0 ${24 + 30 * (pulse - 1) * 10}px ${GREEN_D}66)`}}>+$112</Num>
+        </div>
+        <div style={{position: 'absolute', top: T, left: L}}><Line W={W} H={H} /></div>
+        <Ring x={L + tip[0]} y={T + tip[1]} at={IMPACT} />
+      </AbsoluteFill>
+      <WordCaptions />
+      <NotAdvice />
+    </AbsoluteFill>
+  );
+};
+
+export const HookB2: React.FC = () => {
+  const fr = useCurrentFrame();
+  const W = 860, H = 700, L = 110, T = 760;
+  const {tip} = useLine(0.1, 2.9, W, H);
+  const kick = useKick(IMPACT);
+  const push = (1 + interpolate(fr, [0, MIN_HOOK_LEN], [0, 0.06], clamp)) * kick;
+  const nx = Math.min(Math.max(tip[0] - 210, -40), W - 420);
+  const pulse = 1 + 0.1 * Math.max(0, Math.sin(Math.min(1, Math.max(0, (fr - IMPACT * 30) / 10)) * Math.PI));
+  return (
+    <AbsoluteFill>
+      <DarkStudio />
+      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '50% 60%'}}>
+        <div style={{position: 'absolute', top: T, left: L}}><Line W={W} H={H} star={56} /></div>
+        <Ring x={L + tip[0]} y={T + tip[1]} at={IMPACT} />
+        <div style={{position: 'absolute', top: T + tip[1] - 230, left: L + nx, width: 420, textAlign: 'center', transform: `scale(${pulse})`}}>
+          <Num size={170} weight={600} color={GREEN_D} style={{filter: `drop-shadow(0 0 20px ${GREEN_D}55)`}}>+$112</Num>
+        </div>
+      </AbsoluteFill>
+      <WordCaptions />
+      <NotAdvice />
+    </AbsoluteFill>
+  );
+};
+export const HookA2A = withAudio(HookA2), HookB2A = withAudio(HookB2);
