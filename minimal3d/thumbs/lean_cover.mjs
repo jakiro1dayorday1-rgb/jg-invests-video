@@ -14,9 +14,8 @@
 //   stamp:  D stamp word ("BUY", "SELL", "HOLD", "ASSIGNED"…); stampColor: "green" | "red" | "grey"
 //   hero:   path to a 3D plate PNG (gallery.mjs --clean) for A / D / F-without-photo; centered in the middle band
 //   base:   "light" (DEFAULT, Josh 12/10/2026: light paper all the way down, black star) | "fade" (the older grey paper fading to black)
-//   photo:  F only: path to a photo Josh supplies (licensed, grayscale cut-out on transparent bg). If absent, the cover gets a
-//           big "ADD PHOTO HERE" slot with the safest sources, as a reminder for Josh (never post that version).
-//   who:    F only: who/what the photo should show, printed in the reminder slot, e.g. "Fed Chair at the podium"
+//   photo:  F only: path to a photo Josh supplies (licensed; any shape, fitted into the middle band, never cropped).
+//           Without it the cover uses `hero`, or centers the boxed word; the reminder to add a photo goes in the run message.
 // Fallback (Josh, 12/10/2026): A and D without a hero plate center their text block instead of leaving the middle empty.
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -70,16 +69,12 @@ switch (spec.style) {
     break;
   }
   case 'F': {
-    const photo = img(spec.photo);
-    body = `<div class="z" style="top:400px"><span class="h" style="font-size:170px"><span class="box">${esc(spec.box)}</span></span></div>` +
-      (photo ? heroImg(photo, 640, 1000) :
-        `<div style="position:absolute;left:130px;right:130px;top:660px;height:820px;z-index:3;box-sizing:border-box;border:8px dashed #111;background:rgba(242,242,240,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:40px">
-<span style="font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1">ADD PHOTO<br>HERE</span>
-<span style="font-size:34px;font-weight:600;line-height:1.3">${esc(spec.who || 'the person in this story')}<br>licensed · grayscale cut-out</span>
-<span style="font-size:26px;font-weight:700;letter-spacing:5px;color:#3a3a39">SAFEST SOURCES</span>
-<span style="font-size:30px;font-weight:500;line-height:1.45">federalreserve.gov<br>whitehouse.gov<br>the company&#39;s own press kit</span>
-<span style="font-size:24px;font-weight:600;letter-spacing:3px;color:#d33b3b">NOT FOR POSTING · REMINDER COPY</span></div>`);
-    if (!photo) console.log('REMINDER: news cover has no photo. Tell Josh to add one (safest: federalreserve.gov, whitehouse.gov, company press kit).');
+    // Photo of any shape: fit inside the middle band, never cropped. No photo: the story's prop plate (`hero`),
+    // and with neither, the boxed word sits centered. The ADD-PHOTO reminder goes in the run's message, not on the cover.
+    const pic = img(spec.photo) || img(spec.hero);
+    body = `<div class="z" style="top:${pic ? 400 : 800}px"><span class="h" style="font-size:170px"><span class="box">${esc(spec.box)}</span></span></div>` +
+      (pic ? `<img src="${pic}" style="position:absolute;left:60px;top:660px;width:960px;height:840px;object-fit:contain;object-position:center bottom;z-index:1">` : '');
+    if (!img(spec.photo)) console.log('REMINDER (put this in the run message, not on the cover): no photo for this news cover. Ask Josh to upload a licensed one (safest: federalreserve.gov, whitehouse.gov, the company\'s own press kit) and rebuild.');
     break;
   }
   default:
