@@ -59,3 +59,11 @@ Use a finished prop from `../props/` (see `catalog.md`) as the one "wow" shot wh
 - Gate fonts and the star PNG with `delayRender` before mounting `ThreeCanvas`; build CanvasTextures synchronously in `useMemo`.
 - Expect ~25 s of render per second of video. Length = the voiceover audio.
 - Check one frame from every scene with Read before sending (text clipped, art in the caption band, past x≈960 under the IG buttons).
+
+## Hook motion: first 3 seconds (Josh, 12/10/2026)
+The hook must move on its own, not rely on the voiceover. Use `src/hook/HookKit.tsx` (worked example: `src/hook/HookDemo13.tsx`, composition "HookDemo13").
+- Frame 0 is already readable: the hook number or idea is fully on screen (BigNumber punches in from 112% and glows; never fades up from nothing).
+- Then something new moves in at least every ~0.5 s through 3.0 s, e.g.: sub-label (0.35 s) → chips pop in (0.45–0.8 s) → a chart draws itself with the ink star riding the tip (0.15–1.7 s) → table rows slide in one by one (from ~1.1 s, 0.3 s apart) → an ink stamp lands (~2.3 s).
+- The camera never sits still: HookStage push + Depth parallax layers, plus one LightSweep.
+- Charts in the hook use only real or computed numbers (payoff math from the trade, sourced prices) and say what they are in a small note; illustrative shapes are labeled "made-up example".
+- Keep the caption band (y 300–420) and everything below y ≈ 1600 clear in the hook.

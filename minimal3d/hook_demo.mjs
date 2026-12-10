@@ -1,0 +1,10 @@
+import {bundle} from '@remotion/bundler';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import path from 'path';
+const here = path.dirname(new URL(import.meta.url).pathname);
+const serveUrl = await bundle({entryPoint: path.join(here,'src/Root.tsx'), publicDir: path.join(here,'public')});
+const o={browserExecutable:'/usr/bin/google-chrome',chromiumOptions:{gl:'swangle'},timeoutInMilliseconds:120000};
+const c = await selectComposition({serveUrl,id:'HookDemo13',...o});
+for (const s of [0,0.5,1.0,1.5,2.0,2.6]) await renderStill({composition:c,serveUrl,frame:Math.round(s*30),output:`/tmp/hk_${s}.jpg`,imageFormat:'jpeg',jpegQuality:80,...o});
+await renderMedia({composition:c,serveUrl,codec:'h264',crf:16,concurrency:2,outputLocation:'/tmp/hook-demo_13_nbis.mp4',...o});
+console.log('done');
