@@ -9,6 +9,7 @@ To keep runs cheap: copy and adapt existing scenes from `minimal3d/src/Gallery.t
 3. **Episode:** create `minimal3d/src/episodes/<YYYY-MM-DD>-<slug>.tsx` from the closest scenes (see STYLE.md's per-format mapping), timed to the voiceover's word timestamps, and register it in `src/Root.tsx`. Compute every number (max loss/gain, breakevens, P/L) in code and use those exact values on screen.
 4. Render a still of every scene (pattern: `gallery.mjs`) and Read them. Look for clipped or overlapping text, art in the caption band, anything past x≈960 (under the IG buttons). Fix and re-check, at most 2 rounds.
 5. Render the MP4 (pattern: `full.mjs`, H.264, crf 16). About 25 s of render per second of video.
+5b. **Cover (Josh, 12/10/2026, every video):** write the episode's `cover.json` (style per Brand Guide "Thumbnails (covers)") and run `node thumbs/lean_cover.mjs cover.json thumbnail.png` from `minimal3d/`; Read the PNG and fix anything clipped. Send thumbnail.png with the MP4. News: use `photo` only if Josh supplied one, else the story object's plate.
 6. Tick the item in `queue.md` with the date, then commit the episode source and the queue (never MP4s) and push.
 7. Send the mp4 with SendUserFile, plus the post text as the scheduled task describes.
 
