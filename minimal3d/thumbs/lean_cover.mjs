@@ -14,7 +14,10 @@
 //   stamp:  D stamp word ("BUY", "SELL", "HOLD", "ASSIGNED"…); stampColor: "green" | "red" | "grey"
 //   hero:   path to a 3D plate PNG (gallery.mjs --clean) for A / D / F-without-photo; centered in the middle band
 //   base:   "fade" (default: grey paper fading to black) | "light" (grey paper all the way down, black star; Josh's 12/10 comparison)
-//   photo:  F only: path to a photo Josh supplies (licensed, grayscale cut-out on transparent bg). If absent, `hero` is used.
+//   photo:  F only: path to a photo Josh supplies (licensed, grayscale cut-out on transparent bg). If absent, the cover gets a
+//           big "ADD PHOTO HERE" slot with the safest sources, as a reminder for Josh (never post that version).
+//   who:    F only: who/what the photo should show, printed in the reminder slot, e.g. "Fed Chair at the podium"
+// Fallback (Josh, 12/10/2026): A and D without a hero plate center their text block instead of leaving the middle empty.
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -39,9 +42,12 @@ const heroImg = (src, top, h) => (src ? `<img src="${src}" style="position:absol
 
 let body = '';
 switch (spec.style) {
-  case 'A':
-    body = tag(330) + headline(410, spec.words && (spec.words + spec.box).length > 12 ? 118 : 140) + heroImg(img(spec.hero), 700, 760);
+  case 'A': {
+    const hero = img(spec.hero);
+    const size = spec.words && (spec.words + spec.box).length > 12 ? 118 : 140;
+    body = hero ? tag(330) + headline(410, size) + heroImg(hero, 700, 760) : tag(720) + headline(800, size);
     break;
+  }
   case 'B':
     body = tag(430) +
       `<div class="z" style="top:520px"><span style="font-size:400px;font-weight:300;letter-spacing:-16px;line-height:1">${esc(spec.number)}</span></div>` +
@@ -50,8 +56,10 @@ switch (spec.style) {
     break;
   case 'D': {
     const c = STAMP[spec.stampColor || 'green'];
-    body = headline(430, 130) + heroImg(img(spec.hero), 620, 700) +
-      `<svg style="position:absolute;left:0;top:760px;z-index:3" width="1080" height="500">${DIST}<g filter="url(#ink)"><rect x="230" y="110" width="620" height="250" rx="16" fill="none" stroke="${c}" stroke-width="22"/><text x="540" y="290" text-anchor="middle" fill="${c}" font-family="Inter Tight" font-weight="800" font-size="${(spec.stamp || '').length > 5 ? 120 : 170}" letter-spacing="10">${esc(spec.stamp)}</text></g></svg>` +
+    const hero = img(spec.hero);
+    const y = hero ? 0 : 140; // no plate: shift the headline + stamp group down to sit centered
+    body = headline(430 + y, 130) + heroImg(hero, 620, 700) +
+      `<svg style="position:absolute;left:0;top:${760 + y}px;z-index:3" width="1080" height="500">${DIST}<g filter="url(#ink)"><rect x="230" y="110" width="620" height="250" rx="16" fill="none" stroke="${c}" stroke-width="22"/><text x="540" y="290" text-anchor="middle" fill="${c}" font-family="Inter Tight" font-weight="800" font-size="${(spec.stamp || '').length > 5 ? 120 : 170}" letter-spacing="10">${esc(spec.stamp)}</text></g></svg>` +
       (spec.tag ? `<div class="z" style="top:1380px"><span class="tag" style="color:#9a9a97">${esc(spec.tag)}</span></div>` : '');
     break;
   }
@@ -61,10 +69,19 @@ switch (spec.style) {
       `<svg style="position:absolute;left:0;top:${560 + 160 * String(spec.question || '').split('\n').length}px;z-index:3" width="1080" height="80">${DIST}<path filter="url(#ink)" d="M370 40 C470 28 620 30 720 42" stroke="#111" stroke-width="30" fill="none" stroke-linecap="round"/></svg>`;
     break;
   }
-  case 'F':
+  case 'F': {
+    const photo = img(spec.photo);
     body = `<div class="z" style="top:400px"><span class="h" style="font-size:170px"><span class="box">${esc(spec.box)}</span></span></div>` +
-      heroImg(img(spec.photo) || img(spec.hero), 640, 1000);
+      (photo ? heroImg(photo, 640, 1000) :
+        `<div style="position:absolute;left:130px;right:130px;top:660px;height:820px;z-index:3;box-sizing:border-box;border:8px dashed #111;background:rgba(242,242,240,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:40px">
+<span style="font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1">ADD PHOTO<br>HERE</span>
+<span style="font-size:34px;font-weight:600;line-height:1.3">${esc(spec.who || 'the person in this story')}<br>licensed · grayscale cut-out</span>
+<span style="font-size:26px;font-weight:700;letter-spacing:5px;color:#3a3a39">SAFEST SOURCES</span>
+<span style="font-size:30px;font-weight:500;line-height:1.45">federalreserve.gov<br>whitehouse.gov<br>the company&#39;s own press kit</span>
+<span style="font-size:24px;font-weight:600;letter-spacing:3px;color:#d33b3b">NOT FOR POSTING · REMINDER COPY</span></div>`);
+    if (!photo) console.log('REMINDER: news cover has no photo. Tell Josh to add one (safest: federalreserve.gov, whitehouse.gov, company press kit).');
     break;
+  }
   default:
     throw new Error('style must be A, B, D, S4 or F');
 }
