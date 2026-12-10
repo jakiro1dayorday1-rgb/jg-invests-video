@@ -10,6 +10,7 @@ import {HookAA, HookBB, HookCC, HookA2A, HookB2A, MIN_HOOK_LEN} from './hook/Min
 import {ShotDemo, SHOT_DEMO_LEN} from './hook/ScreenshotScene';
 import {VwapDemo, VWAP_DEMO_LEN} from './hook/VwapScene';
 import {TracedDemo, TRACED_DEMO_LEN} from './hook/TracedScene';
+import {BhsOpen, BHS_OPEN_LEN} from './hook/BhsOpen';
 import {Short13, TOTAL13} from './episodes/e13/Short13';
 const Root: React.FC = () => (
   <>
@@ -23,6 +24,7 @@ const Root: React.FC = () => (
     <Composition id="HookA" component={HookAA} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
     <Composition id="HookB" component={HookBB} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
     <Composition id="HookC" component={HookCC} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="BhsOpen" component={BhsOpen} durationInFrames={BHS_OPEN_LEN} fps={30} width={1080} height={1920} />
     <Composition id="TracedDemo" component={TracedDemo} durationInFrames={TRACED_DEMO_LEN} fps={30} width={1080} height={1920} />
     <Composition id="VwapDemo" component={VwapDemo} durationInFrames={VWAP_DEMO_LEN} fps={30} width={1080} height={1920} />
     <Composition id="HookA2" component={HookA2A} durationInFrames={MIN_HOOK_LEN} fps={30} width={1080} height={1920} />
