@@ -26,6 +26,20 @@ The look is defined in `minimal3d/STYLE.md`; read it before building any video a
 - **Real-world figures** (returns, rates, CPI, earnings): look them up, put the source in a `note` label, and label assumptions on screen ("assumes 7%/yr, not guaranteed"). Never invent data.
 - No trade recommendations, no "you should buy". Explain the mechanics only.
 
+## Titles (Josh, 12/11/2026; every post, every platform title)
+Search phrase first, then the hook, under 60 characters. Use the formula for the format:
+| Format | Formula | Example |
+|---|---|---|
+| What If / Money Basics | Amount + action + outcome/age | Invest $10 a Day From Birth: How Much by 65? |
+| Options lesson | Search term + plain promise + (Lesson N/30) | Strike Price & Premium Explained (Lesson 3/30) |
+| Trade recap | Strategy + ticker + the one number | Covered Call on NBIS: Paid $112 to Wait |
+| News | Event + number + what it means | Jobs Report -6,000: What It Means for You |
+| Buy / Hold / Sell | Search phrase + tickers | Stocks I'm Buying This Week: NBIS, INTC |
+| Day X | Series + topic + "explained" | Learning to Trade Day 2: VWAP Explained |
+- The search phrase is what a beginner would type (invest $10 a day, strike price, covered call, jobs report, VWAP), never a made-up label.
+- Hold back the payoff number when the video reveals it (the title asks, the video and cover answer); keep "could"/"?" on any projection.
+- Every number in a title must match the video's math exactly (e.g. $10 a day from birth to 18, not "for 65 years").
+
 ## Extending
 - **New scene type:** add a function to `SCENES` in `engine/frame.js`, document it in `docs/SPEC.md`, and add a template in `examples/`.
 - **Manim** (after full setup), for math-heavy animation such as Greeks curves: `manim -qh --resolution 1080,1920 --fps 30 scene.py Name`, then cut the clip into the episode with ffmpeg.
