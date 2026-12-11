@@ -1,7 +1,7 @@
 # Topic queue
 
 Runs take the first unchecked item. Tick it with the date and spec file when done. The user can reorder this list at any time.
-Weekly mix (from Content Pillars): Mon options lesson · Tue money basics · Wed optional lesson · Thu lesson or "What This Means For You".
+Weekly schedule: see `schedule.md` (Mon Buy/Hold/Sell · Tue options lesson · Wed Day X · Thu money basics · Fri trade recap · Sat What If/news).
 
 ## Options 101: "Learning Options Trading in 30 Lessons"
 - [ ] Lesson 1: What an option actually is
