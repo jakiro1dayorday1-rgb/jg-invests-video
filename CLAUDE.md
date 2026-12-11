@@ -25,6 +25,7 @@ The look is defined in `minimal3d/STYLE.md`; read it before building any video a
 - **Options examples:** put MADE-UP EXAMPLE (or HYPOTHETICAL) on the card or chart. Use realistic strikes and premiums, not too-good-to-be-true ones.
 - **Real-world figures** (returns, rates, CPI, earnings): look them up, put the source in a `note` label, and label assumptions on screen ("assumes 7%/yr, not guaranteed"). Never invent data.
 - No trade recommendations, no "you should buy". Explain the mechanics only.
+- **Hook, intro, close (Josh, 12/11/2026; every script):** the first 2 s land ONE number or one sharp claim, under ~12 words, with no disclaimer. Lessons: "Welcome to Lesson N of 30…" comes after the first beat (or only on screen), never right after the hook. The close keeps at most two lines (the one question + one of: next lesson or "if anything's unclear, tell me below"), then the disclaimer.
 
 ## Titles (Josh, 12/11/2026; every post, every platform title)
 Search phrase first, then the hook, under 60 characters. Use the formula for the format:
