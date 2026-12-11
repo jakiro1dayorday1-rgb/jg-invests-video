@@ -56,10 +56,14 @@ switch (spec.style) {
   case 'D': {
     const c = STAMP[spec.stampColor || 'green'];
     const hero = img(spec.hero);
-    const y = hero ? 0 : 140; // no plate: shift the headline + stamp group down to sit centered
-    body = headline(430 + y, 130) + heroImg(hero, 620, 700) +
-      `<svg style="position:absolute;left:0;top:${760 + y}px;z-index:3" width="1080" height="500">${DIST}<g filter="url(#ink)"><rect x="230" y="110" width="620" height="250" rx="16" fill="none" stroke="${c}" stroke-width="22"/><text x="540" y="290" text-anchor="middle" fill="${c}" font-family="Inter Tight" font-weight="800" font-size="${(spec.stamp || '').length > 5 ? 120 : 170}" letter-spacing="10">${esc(spec.stamp)}</text></g></svg>` +
-      (spec.tag ? `<div class="z" style="top:1380px"><span class="tag" style="color:#9a9a97">${esc(spec.tag)}</span></div>` : '');
+    // With a plate: headline top, stamp over the scene. Without (Josh, 12/11/2026): headline, stamp and tag as ONE tight
+    // group centered on the cover (headline -> 50px -> stamp -> 50px -> tag), so they read together.
+    const T = hero ? 430 : 690;                 // headline top
+    const svgTop = hero ? 760 : T + 230 - 110;  // stamp rect sits 50px under the headline
+    const tagTop = hero ? 1380 : svgTop + 360 + 50;
+    body = headline(T, 130) + heroImg(hero, 620, 700) +
+      `<svg style="position:absolute;left:0;top:${svgTop}px;z-index:3" width="1080" height="500">${DIST}<g filter="url(#ink)"><rect x="230" y="110" width="620" height="250" rx="16" fill="none" stroke="${c}" stroke-width="22"/><text x="540" y="290" text-anchor="middle" fill="${c}" font-family="Inter Tight" font-weight="800" font-size="${(spec.stamp || '').length > 5 ? 120 : 170}" letter-spacing="10">${esc(spec.stamp)}</text></g></svg>` +
+      (spec.tag ? `<div class="z" style="top:${tagTop}px"><span class="tag" style="color:#9a9a97">${esc(spec.tag)}</span></div>` : '');
     break;
   }
   case 'S4': {
