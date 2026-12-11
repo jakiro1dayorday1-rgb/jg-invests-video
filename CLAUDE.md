@@ -5,7 +5,7 @@ To keep runs cheap: copy and adapt existing scenes from `minimal3d/src/Gallery.t
 
 ## Run steps
 1. `cd minimal3d && npm install`. Read `minimal3d/STYLE.md`.
-2. **Format and topic:** look up the post date's weekday in `schedule.md` (Mon Buy/Hold/Sell · Tue options lesson · Wed Day X · Thu money basics · Fri trade recap · Sat What If/news). Topic: the one the user gave (or the scheduled task's Video Queue row), otherwise the next unchecked item for that series in `queue.md`. Ask Josh for exactly the inputs that row lists.
+2. **Format and topic:** look up the post date's weekday in `schedule.md` (Mon Buy/Hold/Sell · Tue–Thu Day X, Wed + trade recap if any · Fri options lesson · Sat What If/news; daily news brief with an optional top-story video). Topic: the one the user gave (or the scheduled task's Video Queue row), otherwise the next unchecked item for that series in `queue.md`. Ask Josh for exactly the inputs that row lists.
 3. **Episode:** create `minimal3d/src/episodes/<YYYY-MM-DD>-<slug>.tsx` from the closest scenes (see STYLE.md's per-format mapping), timed to the voiceover's word timestamps, and register it in `src/Root.tsx`. Compute every number (max loss/gain, breakevens, P/L) in code and use those exact values on screen.
 4. Render a still of every scene (pattern: `gallery.mjs`) and Read them. Look for clipped or overlapping text, art in the caption band, anything past x≈960 (under the IG buttons). Fix and re-check, at most 2 rounds.
 5. Render the MP4 (pattern: `full.mjs`, H.264, crf 16). About 25 s of render per second of video.

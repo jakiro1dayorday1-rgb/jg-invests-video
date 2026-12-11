@@ -1,7 +1,7 @@
 # Topic queue
 
 Runs take the first unchecked item. Tick it with the date and spec file when done. The user can reorder this list at any time.
-Weekly schedule: see `schedule.md` (Mon Buy/Hold/Sell · Tue options lesson · Wed Day X · Thu money basics · Fri trade recap · Sat What If/news).
+Weekly schedule: see `schedule.md` (Mon Buy/Hold/Sell · Tue–Thu Day X, Wed + trade recap if any · Fri options lesson · Sat What If/news; daily news brief).
 
 ## Options 101: "Learning Options Trading in 30 Lessons"
 - [ ] Lesson 1: What an option actually is
