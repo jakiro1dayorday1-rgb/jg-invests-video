@@ -41,6 +41,22 @@ Search phrase first, then the hook, under 60 characters. Use the formula for the
 - Hold back the payoff number when the video reveals it (the title asks, the video and cover answer); keep "could"/"?" on any projection.
 - Every number in a title must match the video's math exactly (e.g. $10 a day from birth to 18, not "for 65 years").
 
+## YouTube description (Josh, 12/11/2026; every video, replaces the 12/4 format)
+One paste-ready block, blank line between the parts, no links:
+```
+My real trade: 2 VIX calls, 23 strike, expiring Dec 16, bought for about $0.73 each (about $146 total). VIX closed Dec 10 at 26.23, up 26.5%, and the calls were up about $441 (+302%). Covers how call options on the VIX work, why they price off VIX futures, the Wednesday-morning cash settlement, break-even (23.73) and max loss (the premium).
+
+Tiktok/Instagram: @jg.invests
+
+My own trade, not a recommendation. Educational only, not financial advice.
+
+#optionstrading #calloptions #vixtrading
+```
+1. One short synopsis paragraph: the setup with its real numbers (trades start "My real trade:"; made-up examples say "Made-up example:"), the result if there is one, then one "Covers …" sentence listing what the video explains.
+2. `Tiktok/Instagram: @jg.invests` as plain text (no link).
+3. Trades: `My own trade, not a recommendation. Educational only, not financial advice.` Everything else: `Educational only, not financial advice.`
+4. Exactly 3 topic hashtags, #optionstrading first for options videos; no #shorts.
+
 ## Extending
 - **New scene type:** add a function to `SCENES` in `engine/frame.js`, document it in `docs/SPEC.md`, and add a template in `examples/`.
 - **Manim** (after full setup), for math-heavy animation such as Greeks curves: `manim -qh --resolution 1080,1920 --fps 30 scene.py Name`, then cut the clip into the episode with ffmpeg.
